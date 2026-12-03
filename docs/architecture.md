@@ -9,7 +9,6 @@ HappyBee implementa una arquitectura cliente-servidor desacoplada basada en **Fl
 - **Capa de Modelos (`models/`):** Clases Dart tipadas (`UserModel`, `ChildModel`, `BrushingSessionModel`) con serialización y deserialización (`fromMap` / `toMap`).
 
 ## 2. Organización de la Carpeta `lib/`
-```text
 lib/
 ├── main.dart
 ├── firebase_options.dart
@@ -48,3 +47,9 @@ Cámara real y tolerancia a fallos: Se accede a la cámara física únicamente d
 Prevención de duplicados: Un bloqueo de estado (_isSaving) impide múltiples registros ante toques repetidos al finalizar.
 
 Seguridad: El acceso por propietario se garantiza en el backend mediante Firebase Security Rules (request.auth.uid == apoderadoUid).
+
+## Arquitectura y Plan Spark
+- **Frontend:** Flutter con Material 3 y gestión de estado reactiva para autenticación, perfiles infantiles, panel de métricas y sesiones de cepillado.
+- **Backend:** Firebase Authentication y Cloud Firestore bajo el plan gratuito **Spark**, sin uso de Firebase Storage.
+- **Evidencia de sesión:** La captura fotográfica del cepillado se resuelve de forma local en el dispositivo y en Firestore se guardan los metadatos y el estado del respaldo/evidencia (`almacenada_local`, `permiso_denegado`, `error_camara`), garantizando que la sesión se registre incluso si no hay permiso o falla la cámara.
+- **Android:** Compilación configurada con `compileSdk = 37`, paquete `cl.ceduc.happybee` y permisos necesarios para el flujo en dispositivo físico.
