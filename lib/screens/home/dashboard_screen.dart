@@ -4,6 +4,7 @@ import '../../providers/auth_provider.dart';
 import '../../providers/happybee_provider.dart';
 import '../../theme/app_theme.dart';
 import '../profile/child_profile_screen.dart';
+import '../session/brushing_session_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -203,6 +204,26 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           ),
                         ),
                       ],
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton.icon(
+                      onPressed: () async {
+                        final uid = context.read<AuthProvider>().firebaseUser?.uid;
+                        final provider = context.read<HappyBeeProvider>();
+
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const BrushingSessionScreen(),
+                          ),
+                        );
+
+                        if (uid != null && mounted) {
+                          await provider.loadGuardianData(uid);
+                        }
+                      },
+                      icon: const Icon(Icons.timer),
+                      label: const Text('Iniciar sesión de cepillado'),
                     ),
                     const SizedBox(height: 20),
                     const Text(
