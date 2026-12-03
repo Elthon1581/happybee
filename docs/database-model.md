@@ -1,8 +1,12 @@
 # Modelo de Datos y Reglas de Seguridad — HappyBee MVP
 
-## 1. Colecciones en Cloud Firestore
+## 1. Nota de Entorno y Plan de Firebase
+- El proyecto opera bajo el **plan gratuito Spark de Firebase** (sin facturación Blaze), por lo que **Firebase Authentication** y **Cloud Firestore** están activos y operativos, mientras que **Cloud Storage** no está habilitado.
+- Cuando se captura una fotografía durante una sesión activa y no existe almacenamiento en la nube disponible (o ocurre un fallo de cámara/permiso), la sesión igual se guarda en Cloud Firestore con `evidenciaUrl: null` y `estadoEvidencia` indicando el resultado (`"almacenada_local"`, `"permiso_denegado"` o `"error_camara"`).
 
-### 1.1 `users/{uid}`
+## 2. Colecciones en Cloud Firestore
+
+### 2.1 `users/{uid}`
 | Campo | Tipo | Descripción |
 | :--- | :--- | :--- |
 | `nombre` | `String` | Nombre del apoderado registrado. |
@@ -10,7 +14,7 @@
 | `rol` | `String` | Valor fijo `"apoderado"`. |
 | `createdAt` | `Timestamp` | Fecha y hora de registro. |
 
-### 1.2 `children/{childId}`
+### 2.2 `children/{childId}`
 | Campo | Tipo | Descripción |
 | :--- | :--- | :--- |
 | `apoderadoUid` | `String` | UID del apoderado propietario (`users/{uid}`). |
@@ -19,7 +23,7 @@
 | `avatar` | `String` | Identificador del avatar ilustrado de HappyBee. |
 | `updatedAt` | `Timestamp` | Última modificación del perfil. |
 
-### 1.3 `brushing_sessions/{sessionId}`
+### 2.3 `brushing_sessions/{sessionId}`
 | Campo | Tipo | Descripción |
 | :--- | :--- | :--- |
 | `childId` | `String` | ID del perfil infantil (`children/{childId}`). |
@@ -27,16 +31,10 @@
 | `fecha` | `Timestamp` | Fecha y hora de finalización de la sesión. |
 | `duracion` | `int` | Duración registrada en segundos (objetivo: `120`). |
 | `estado` | `String` | Estado de la sesión (`"completada"`). |
-| `evidenciaUrl` | `String?` | URL de descarga en Firebase Storage o `null`. |
-| `estadoEvidencia` | `String` | `"capturada"`, `"permiso_denegado"`, `"error_camara"` o `"error_subida"`. |
+| `evidenciaUrl` | `String?` | URL remota o `null` en plan Spark / sin evidencia remota. |
+| `estadoEvidencia` | `String` | `"almacenada_local"`, `"permiso_denegado"`, `"error_camara"` o `"error_subida"`. |
 
-## 2. Estructura en Firebase Storage
-```text
-evidencias/{apoderadoUid}/{sessionId}.jpg
-
-3. Firebase Security Rules
-
-3.1 Cloud Firestore
+## 3. Reglas de Seguridad de Cloud Firestore
 
 rules_version = '2';
 service cloud.firestore {
@@ -55,18 +53,6 @@ service cloud.firestore {
         && resource.data.apoderadoUid == request.auth.uid;
       allow create: if request.auth != null
         && request.resource.data.apoderadoUid == request.auth.uid;
-    }
-  }
-}
-
-3.2 Firebase Storage
-
-rules_version = '2';
-service firebase.storage {
-  match /b/{bucket}/o {
-    match /evidencias/{apoderadoUid}/{fileName} {
-      allow read, write: if request.auth != null
-        && request.auth.uid == apoderadoUid;
     }
   }
 }
