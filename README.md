@@ -1,17 +1,12 @@
-# happybee
+# HappyBee
 
-A new Flutter project.
+Aplicación móvil en Flutter (Material 3) para acompañar hábitos de cepillado dental infantil con perfiles, temporizador, registro de sesión y panel de métricas.
 
-## Getting Started
+## Arquitectura y backend (Plan Spark)
+- **Frontend:** Flutter con Material 3.
+- **Autenticación y datos:** Firebase Authentication y Cloud Firestore bajo el plan gratuito Spark (**sin Firebase Storage**).
+- **Evidencia de sesión:** Captura local en el dispositivo y registro de estado (`almacenada_local`, `permiso_denegado`, `error_camara`, etc.) en Firestore para no bloquear el guardado de sesiones.
+- **Android:** Configurado con `compileSdk = 37` y paquete `cl.ceduc.happybee`.
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Ejecución y verificación
+- Análisis estático: `flutter analyze`
