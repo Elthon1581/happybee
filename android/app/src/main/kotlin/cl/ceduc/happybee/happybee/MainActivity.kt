@@ -1,4 +1,4 @@
-package cl.ceduc.happybee.happybee
+package cl.ceduc.happybee
 
 import io.flutter.embedding.android.FlutterActivity
 

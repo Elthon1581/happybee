@@ -46,3 +46,12 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Seguridad de credenciales y firma Android
+*.jks
+*.keystore
+key.properties
+android/key.properties
+android/app/google-services.json
+lib/firebase_options.dart
+.env
